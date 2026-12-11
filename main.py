@@ -1,8 +1,11 @@
 import os
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The harness exposes the case mounts as env vars on every driver:
+    # /input and /output inside Docker, the staged host dirs under
+    # grade-local's process driver. Default keeps the RULES paths.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     name = names[0]
     in_path = in_dir + "/" + name
